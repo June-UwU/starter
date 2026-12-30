@@ -150,6 +150,17 @@ return {
       },
     },
   },
+  {
+    "cljoly/telescope-repo.nvim",
+    cmd = "Telescope",
+    dependencies = {
+      "nvim-lua/plenary.nvim",
+      "nvim-telescope/telescope.nvim",
+    },
+    config = function()
+      require("configs.repo").setup()
+    end,
+  },
   -- test new blink
   -- { import = "nvchad.blink.lazyspec" },
 
