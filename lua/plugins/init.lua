@@ -14,7 +14,9 @@ return {
   },
   {
     "NeogitOrg/neogit",
+    cmd = "Neogit",
     dependencies = {
+      "nvim-lua/plenary.nvim",
       "sindrets/diffview.nvim",
       "nvim-telescope/telescope.nvim",
       "m00qek/baleia.nvim",
@@ -121,6 +123,32 @@ return {
       -- Set to 0 if working on huge codebases (like the Linux kernel) to avoid slow auto-reindexing
       vim.g.gutentags_enabled = 1
     end,
+  },
+   {
+    "DrKJeff16/project.nvim",
+    event = "VeryLazy",
+    dependencies = {
+      "nvim-telescope/telescope.nvim",
+    },
+    opts = function()
+      return require "configs.project"
+    end,
+    config = function(_, opts)
+      require("project").setup(opts)
+      require("telescope").load_extension "projects"
+    end,
+  },
+
+  {
+    "nvim-tree/nvim-tree.lua",
+    opts = {
+      sync_root_with_cwd = true,
+      respect_buf_cwd = true,
+      update_focused_file = {
+        enable = true,
+        update_root = true,
+      },
+    },
   },
   -- test new blink
   -- { import = "nvchad.blink.lazyspec" },
