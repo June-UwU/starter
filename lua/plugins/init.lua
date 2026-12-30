@@ -77,6 +77,51 @@ return {
       require "configs.dap"
     end,
   }, 
+  {
+    "dhananjaylatkar/cscope_maps.nvim",
+    dependencies = {
+      "nvim-telescope/telescope.nvim",
+    },
+    ft = { "c", "cpp", "h", "hpp" },
+    opts = {
+      disable_maps = false, -- enables <leader>c* keybindings
+      skip_input_prompt = true, -- immediately searches word under cursor without prompting
+      prefix = "<leader>c",
+      cscope = {
+        db_file = "./cscope.out",
+        exec = "cscope",
+        picker = "telescope", -- opens results in Telescope
+        skip_picker_for_single_result = true,
+        db_build_cmd = { script = "default", args = { "-bqkv" } },
+        project_rooter = {
+          enable = true, -- searches parent directories for cscope.out
+          change_cwd = false,
+        },
+        tag = {
+          keymap = true, -- binds <C-]> to :Cstag (tries cscope first, then ctags)
+          order = { "cs", "tag_picker", "tag" },
+          tag_cmd = "tjump",
+        },
+      },
+    },
+  },
+
+  -- Optional: Auto-generate/update ctags in the background (disable for massive repos)
+  {
+    "ludovicchabant/vim-gutentags",
+    ft = { "c", "cpp", "h", "hpp" },
+    init = function()
+      vim.g.gutentags_add_default_project_roots = 0
+      vim.g.gutentags_project_root = { ".git", "cscope.out", "Makefile", "CMakeLists.txt" }
+      vim.g.gutentags_cache_dir = vim.fn.stdpath "cache" .. "/tags"
+      vim.g.gutentags_generate_on_write = 1
+      vim.g.gutentags_generate_on_missing = 1
+      vim.g.gutentags_generate_on_new = 1
+      vim.g.gutentags_generate_on_empty_buffer = 0
+      -- Set to 0 if working on huge codebases (like the Linux kernel) to avoid slow auto-reindexing
+      vim.g.gutentags_enabled = 1
+    end,
+  },
   -- test new blink
   -- { import = "nvchad.blink.lazyspec" },
 
