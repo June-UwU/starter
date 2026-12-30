@@ -14,6 +14,42 @@ M.base46 = {
 	-- },
 }
 
+M.mason = {
+  pkgs = {
+    -- LSPs
+    "rust-analyzer",
+    "pyright",
+    "clangd",
+    "yaml-language-server",
+    "autotools-language-server",
+    "neocmakelsp",
+    "bash-language-server",
+    "starpls",
+    "lua-language-server",
+    "json-lsp",
+
+    -- DAPs
+    "codelldb",
+    "debugpy",
+    "bash-debug-adapter",
+
+    -- Linters & Formatters
+    "ruff",
+    "clang-format",
+    "yamllint",
+    "yamlfmt",
+    "checkmake",
+    "mbake",
+    "cmakelang", -- provides cmake-format and cmake-lint
+    "shellcheck",
+    "shfmt",
+    "buildifier",
+    "luacheck",
+    "stylua",
+    "jsonlint",
+    "prettier",
+  },
+}
 -- M.nvdash = { load_on_startup = true }
 -- M.ui = {
 --       tabufline = {
