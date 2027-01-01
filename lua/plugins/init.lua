@@ -17,15 +17,16 @@ return {
     cmd = "Neogit",
     dependencies = {
       "nvim-lua/plenary.nvim",
-      "sindrets/diffview.nvim",
+      "CoreyKaylor/diffbandit.nvim",
       "nvim-telescope/telescope.nvim",
       "m00qek/baleia.nvim",
     },
 
     config = function()
       require("neogit").setup({
+        diff_viewer = "diffbandit",
         integrations = {
-          diffview = true,
+          diffbandit = true,
           telescope = true,
         },
       })
